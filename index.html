@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>vinixy</title>
+<meta name="claude:search" content="Personal site of vinixy, a developer for the Vincent Vanilla Minecraft servers. Plain black page with a short intro, three projects (event plugins, a practice server, server tuning), a dated list of recent changes and a Discord contact.">
+<meta name="description" content="vinixy, developer for the Vincent Vanilla Minecraft servers.">
+<meta property="og:title" content="vinixy">
+<meta property="og:description" content="Developer for the Vincent Vanilla Minecraft servers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M6 6h5l5 14 5-14h5L18 27h-4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Plain on purpose: one column, left aligned, black, no accent colour, no effects.
+   Spacing steps: 4, 8, 16, 24, 32, 48, 64. Name in Pixelify Sans because it is a Minecraft site; everything else Plex. */
+:root{
+  --bg:#000; --text:#e8e8e8; --muted:#8a8a8a; --line:#242424;
+  --pixel:"Pixelify Sans","IBM Plex Mono",monospace;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--text);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);font:400 17px/1.7 var(--body)}
+a{color:var(--text);text-decoration-color:#666;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--text)}
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+::selection{background:#fff;color:#000}
+.wrap{max-width:680px;margin:0 auto;padding:64px 24px 96px}
+h1{font:600 48px/1 var(--pixel);margin:0 0 16px}
+h2{font:500 14px/1.4 var(--mono);color:var(--muted);margin:0 0 24px;padding-top:24px;border-top:1px solid var(--line)}
+h3{font:500 20px/1.3 var(--body);margin:0 0 4px}
+p{margin:0 0 16px}
+.top{margin-bottom:64px}
+.top p{max-width:52ch}
+.note{color:var(--muted);font-size:15px}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font:400 14px/1.4 var(--mono);color:var(--muted);margin-top:24px}
+.contact b{font-weight:500;color:var(--text)}
+.copy{background:none;color:var(--text);border:1px solid #3a3a3a;padding:8px 12px;font:400 13px/1 var(--mono);cursor:pointer;border-radius:2px}
+.copy:hover{border-color:#fff}
+section{margin-bottom:64px}
+.job{margin-bottom:48px}
+.job:last-child{margin-bottom:0}
+.meta{font:400 13px/1.5 var(--mono);color:var(--muted);margin:0 0 16px}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:8px 0;font-size:15px;line-height:1.6}
+.log time{font:400 13px/1.9 var(--mono);color:var(--muted)}
+footer{font:400 13px/1.5 var(--mono);color:var(--muted);padding-top:24px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  body{font-size:16px}
+  .wrap{padding:48px 20px 64px}
+  h1{font-size:44px}
+  .log li{grid-template-columns:1fr;gap:0}
+  .copy{min-height:44px;padding:0 16px}
+}
+/* intro: a few lines, about two seconds, click or any key skips it, shown once per visit */
+.boot{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center;animation:bootout .6s cubic-bezier(.7,0,.2,1) 2.1s forwards}
+.seen .boot{display:none}
+.boot-in{width:min(360px,calc(100% - 48px))}
+.boot-name{font:600 64px/1 var(--pixel);margin:0 0 24px;overflow:hidden;white-space:nowrap;width:0;animation:type .5s steps(6) .1s forwards}
+.boot-l{font:400 14px/1.9 var(--mono);color:var(--muted);margin:0;overflow:hidden;white-space:nowrap;width:0}
+.boot-l:nth-of-type(2){animation:type .5s steps(24) .7s forwards}
+.boot-l:nth-of-type(3){animation:type .35s steps(10) 1.25s forwards}
+.boot-l:nth-of-type(4){color:var(--text);animation:type .25s steps(7) 1.6s forwards}
+.boot-bar{height:2px;background:var(--line);margin-top:24px;overflow:hidden}
+.boot-bar i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left;animation:fill 1.8s steps(18) .1s forwards}
+.boot small{position:absolute;bottom:24px;left:0;right:0;text-align:center;font:400 12px/1 var(--mono);color:#555}
+@keyframes type{to{width:100%}}
+@keyframes fill{to{transform:scaleX(1)}}
+@keyframes bootout{to{transform:translateY(-100%);visibility:hidden}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.boot{display:none}}
+</style>
+</head>
+<body>
+<div class="boot" id="boot" aria-hidden="true"><div class="boot-in"><p class="boot-name">vinixy</p><p class="boot-l">&gt; loading vincent vanilla</p><p class="boot-l">&gt; 28 plugins</p><p class="boot-l">&gt; ready</p><div class="boot-bar"><i></i></div></div><small>click to skip</small></div>
+<script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem('intro'))d.classList.add('seen')}catch(e){}
+function skip(){d.classList.add('seen');try{sessionStorage.setItem('intro','1')}catch(e){}}
+document.getElementById('boot').addEventListener('click',skip);addEventListener('keydown',skip,{once:true});setTimeout(skip,2800);})();</script>
+
+<div class="wrap">
+  <header class="top">
+    <h1>vinixy</h1>
+    <p>I develop for Vincent Vanilla, two Minecraft servers. I write the plugins that run the events and the practice mode, and I tune the servers they run on.</p>
+    <p class="note">The code is private, so this is a write-up of what I built and what I did and did not test.</p>
+    <div class="contact"><span>Discord <b>vinixy0</b></span><button class="copy" id="copy" type="button">Copy username</button></div>
+  </header>
+
+  <section id="work">
+    <h2>Work</h2>
+
+    <div class="job">
+      <h3>Event plugins</h3>
+      <p class="meta">Java, Paper 26.2, Gradle. 28 plugins.</p>
+      <p>These run the events on the event server: votes, stats, kits and the games themselves. The big ones are Battle Royale, Hunger Games, Mace Roulette and Crystal PvP.</p>
+      <p>Battle Royale builds a new island every round. It is a circle with a radius of 200 blocks, six towns, and a city called Highkeep in the middle. You drop in from above, open chests in three tiers and fight inside a border that shrinks on a timer. The HUD has a minimap and kill counts.</p>
+      <p>Hunger Games has five maps and random fight events like a feast, a bounty and a blood moon. Mace Roulette has a long list of modifiers. Its safe zone waits until players are free to move before it does any damage, because it used to kill people standing frozen in the start circle.</p>
+      <p class="note">Tested with unit tests and with bot players on a local server before going live. Some of it has only ever run with bots, not a full lobby.</p>
+    </div>
+
+    <div class="job">
+      <h3>Practice server</h3>
+      <p class="meta">Java, Paper. Crystal PvP arenas and a kit room.</p>
+      <p>The kit room has six pages. The crystal page is laid out as a refill wall, with the same item down each column. There are two arenas: a flat 150 by 150 box, and a 500 by 500 terrain that is generated from a schematic and rebuilt every 20 minutes.</p>
+      <p>The terrain arena had a bug where players ended up underground. The terrain matched the schematic (I compared 16,384 columns), so it was something else. Two causes: players rejoining at a saved spot that was solid again after a reset, and landing heights taken from the schematic instead of the live world. Now it finds the real surface, checks there is room and solid ground (not lava, water or cactus), and loads the chunk before teleporting.</p>
+      <p class="note">Tests pass and the server started clean with the fix, but I have not tried it in game yet.</p>
+    </div>
+
+    <div class="job">
+      <h3>Server tuning</h3>
+      <p class="meta">Leaf 26.3, spark. 12 GB container, 32 plugins.</p>
+      <p>I measured before changing anything. Idle, the event server sat at 20 TPS with ticks under a millisecond, so the changes are for busy events: simulation distance 10 to 6, view distance 10 to 8, async chunk writes, faster explosions, and limits on how many leftover arrows, pearls and XP orbs get saved per chunk.</p>
+      <p>I read about async entity tracking and parallel world ticking and left them off, since they can break NPC and custom plugins. Every file was backed up first and the undo steps are written down.</p>
+      <p class="note">Restart took 17 seconds with no errors. I have not profiled a full event yet, so the real gain is still unmeasured.</p>
+    </div>
+  </section>
+
+  <section id="log">
+    <h2>Recent changes</h2>
+    <ul class="log">
+      <li><time datetime="2026-12-19">2026-12-19</time><span>Hunger Games 1.6.0: supply drops fall from the sky with a beam and sounds.</span></li>
+      <li><time datetime="2026-12-19">2026-12-19</time><span>Hunger Games 1.5.0: spawn crates and a village around the spawn.</span></li>
+      <li><time datetime="2026-12-19">2026-12-19</time><span>Mace Roulette 1.18.1: safe zone no longer hurts players while they are held in the circle.</span></li>
+      <li><time datetime="2026-12-13">2026-12-13</time><span>Event server tuning, see above.</span></li>
+      <li><time datetime="2026-12-11">2026-12-11</time><span>Battle Royale 1.30.0: iron gear, and Totem Vouchers in the loot.</span></li>
+      <li><time datetime="2026-12-10">2026-12-10</time><span>Battle Royale goes live on the event server.</span></li>
+      <li><time datetime="2026-12-03">2026-12-03</time><span>Arena 1.2.3: fixes the underground teleport in Crystal Terrain.</span></li>
+    </ul>
+  </section>
+
+  <footer>vinixy, Discord vinixy0</footer>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('copy');
+  b.addEventListener('click',function(){
+    function done(t){b.textContent=t;setTimeout(function(){b.textContent='Copy username'},1800)}
+    try{navigator.clipboard.writeText('vinixy0').then(function(){done('Copied')},function(){done('Select it by hand')})}catch(e){done('Select it by hand')}
+  });
+})();
+</script>
+</body>
+</html>
