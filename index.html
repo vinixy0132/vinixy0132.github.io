@@ -6,60 +6,46 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <title>vinixy</title>
-<meta name="claude:search" content="Personal site of vinixy, a developer for the Vincent Vanilla Minecraft servers. Plain black page with a short intro, three projects (event plugins, a practice server, server tuning), a dated list of recent changes and a Discord contact.">
-<meta name="description" content="vinixy, developer for the Vincent Vanilla Minecraft servers.">
+<meta name="claude:search" content="Portfolio of vinixy, a developer for the Vincent Vanilla Minecraft servers. Black page with a hero, headline numbers, a tabbed showcase of four game modes (Battle Royale, Hunger Games, Mace Roulette, Crystal PvP), an animated shrinking zone diagram, a how-it-fits-together flow, practice server and tuning write-ups, a dated build log and a Discord contact.">
+<meta name="description" content="vinixy, developer for the Vincent Vanilla Minecraft servers. Event games, a practice server and server tuning.">
 <meta property="og:title" content="vinixy">
 <meta property="og:description" content="Developer for the Vincent Vanilla Minecraft servers.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M6 6h5l5 14 5-14h5L18 27h-4z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Pixelify+Sans:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* Plain on purpose: one column, left aligned, black, no accent colour, no effects.
-   Spacing steps: 4, 8, 16, 24, 32, 48, 64. Name in Pixelify Sans because it is a Minecraft site; everything else Plex. */
+/* Design plan: black, white and four greys, no accent colour. Hairline borders do the structure.
+   Type: Pixelify Sans for the name and big numbers (Minecraft), Familjen Grotesk for headings, Plex Sans for text, Plex Mono for labels.
+   Spacing steps: 4, 8, 16, 24, 32, 48, 64, 96. */
 :root{
-  --bg:#000; --text:#e8e8e8; --muted:#8a8a8a; --line:#242424;
+  --bg:#000; --panel:#0b0b0b; --panel2:#121212; --line:#222; --line2:#343434;
+  --text:#ececec; --muted:#8c8c8c; --dim:#5a5a5a;
   --pixel:"Pixelify Sans","IBM Plex Mono",monospace;
+  --head:"Familjen Grotesk","Segoe UI",system-ui,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{background:var(--bg);color:var(--text);scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:var(--bg);font:400 17px/1.7 var(--body)}
+html{background:var(--bg);color:var(--text);scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;min-height:100vh;background:var(--bg);font:400 17px/1.7 var(--body);-webkit-font-smoothing:antialiased}
 a{color:var(--text);text-decoration-color:#666;text-underline-offset:3px}
 a:hover{text-decoration-color:var(--text)}
 a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 ::selection{background:#fff;color:#000}
-.wrap{max-width:680px;margin:0 auto;padding:64px 24px 96px}
-h1{font:600 48px/1 var(--pixel);margin:0 0 16px}
-h2{font:500 14px/1.4 var(--mono);color:var(--muted);margin:0 0 24px;padding-top:24px;border-top:1px solid var(--line)}
-h3{font:500 20px/1.3 var(--body);margin:0 0 4px}
+h1,h2,h3,h4{margin:0;font-family:var(--head);font-weight:600;text-wrap:balance}
 p{margin:0 0 16px}
-.top{margin-bottom:64px}
-.top p{max-width:52ch}
-.note{color:var(--muted);font-size:15px}
-.contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font:400 14px/1.4 var(--mono);color:var(--muted);margin-top:24px}
-.contact b{font-weight:500;color:var(--text)}
-.copy{background:none;color:var(--text);border:1px solid #3a3a3a;padding:8px 12px;font:400 13px/1 var(--mono);cursor:pointer;border-radius:2px}
-.copy:hover{border-color:#fff}
-section{margin-bottom:64px}
-.job{margin-bottom:48px}
-.job:last-child{margin-bottom:0}
-.meta{font:400 13px/1.5 var(--mono);color:var(--muted);margin:0 0 16px}
-.log{list-style:none;margin:0;padding:0}
-.log li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:8px 0;font-size:15px;line-height:1.6}
-.log time{font:400 13px/1.9 var(--mono);color:var(--muted)}
-footer{font:400 13px/1.5 var(--mono);color:var(--muted);padding-top:24px;border-top:1px solid var(--line)}
-@media (max-width:520px){
-  body{font-size:16px}
-  .wrap{padding:48px 20px 64px}
-  h1{font-size:44px}
-  .log li{grid-template-columns:1fr;gap:0}
-  .copy{min-height:44px;padding:0 16px}
-}
-/* intro: a few lines, about two seconds, click or any key skips it, shown once per visit */
-.boot{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center;animation:bootout .6s cubic-bezier(.7,0,.2,1) 2.1s forwards}
+ul{margin:0;padding:0;list-style:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.label{font:500 13px/1.4 var(--mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.boot{display:none}}
+</style>
+</head>
+<body>
+<style>
+/* intro: about two seconds, click or any key skips, shown once per visit */
+.boot{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;animation:bootout .6s cubic-bezier(.7,0,.2,1) 2.1s forwards}
 .seen .boot{display:none}
 .boot-in{width:min(360px,calc(100% - 48px))}
 .boot-name{font:600 64px/1 var(--pixel);margin:0 0 24px;overflow:hidden;white-space:nowrap;width:0;animation:type .5s steps(6) .1s forwards}
@@ -73,74 +59,496 @@ footer{font:400 13px/1.5 var(--mono);color:var(--muted);padding-top:24px;border-
 @keyframes type{to{width:100%}}
 @keyframes fill{to{transform:scaleX(1)}}
 @keyframes bootout{to{transform:translateY(-100%);visibility:hidden}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.boot{display:none}}
 </style>
-</head>
-<body>
 <div class="boot" id="boot" aria-hidden="true"><div class="boot-in"><p class="boot-name">vinixy</p><p class="boot-l">&gt; loading vincent vanilla</p><p class="boot-l">&gt; 28 plugins</p><p class="boot-l">&gt; ready</p><div class="boot-bar"><i></i></div></div><small>click to skip</small></div>
 <script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem('intro'))d.classList.add('seen')}catch(e){}
 function skip(){d.classList.add('seen');try{sessionStorage.setItem('intro','1')}catch(e){}}
 document.getElementById('boot').addEventListener('click',skip);addEventListener('keydown',skip,{once:true});setTimeout(skip,2800);})();</script>
 
-<div class="wrap">
-  <header class="top">
-    <h1>vinixy</h1>
-    <p>I develop for Vincent Vanilla, two Minecraft servers. I write the plugins that run the events and the practice mode, and I tune the servers they run on.</p>
-    <p class="note">The code is private, so this is a write-up of what I built and what I did and did not test.</p>
-    <div class="contact"><span>Discord <b>vinixy0</b></span><button class="copy" id="copy" type="button">Copy username</button></div>
-  </header>
+<style>
+.bar{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.92);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.bar .logo{font:600 22px/1 var(--pixel);text-decoration:none}
+.bar nav{display:flex;gap:24px;font:400 13px/1 var(--mono)}
+.bar nav a{color:var(--muted);text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}
+.bar nav a:hover,.bar nav a.on{color:var(--text);border-bottom-color:var(--text)}
+@media (max-width:760px){.bar nav{gap:16px;overflow-x:auto;scrollbar-width:none}.bar nav::-webkit-scrollbar{display:none}.bar nav a{white-space:nowrap}.bar .logo{font-size:20px}}
+@media (max-width:520px){.bar nav a:nth-child(n+4):not(:last-child){display:none}}
+</style>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="#top">vinixy</a>
+  <nav aria-label="Sections">
+    <a href="#modes">Game modes</a>
+    <a href="#system">How it fits</a>
+    <a href="#practice">Practice</a>
+    <a href="#tuning">Tuning</a>
+    <a href="#log">Log</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div></header>
 
-  <section id="work">
-    <h2>Work</h2>
+<style>
+.hero{position:relative;padding:96px 0 64px;border-bottom:1px solid var(--line);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.45;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 80% 20%,#000,transparent 75%);mask-image:radial-gradient(ellipse 70% 90% at 80% 20%,#000,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero .label{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.hero .label i{display:block;width:8px;height:8px;background:var(--text);animation:blink 2s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.hero h1{font:600 clamp(64px,13vw,132px)/.95 var(--pixel);letter-spacing:.01em;margin:0 0 32px}
+.hero h1 span{display:inline-block;width:.36em;height:.74em;background:var(--text);margin-left:.08em;vertical-align:-.02em;animation:blink 1.1s steps(1) infinite}
+.hero .lead{font:400 clamp(19px,2.4vw,24px)/1.5 var(--body);max-width:30em;margin:0 0 16px}
+.hero .sub{color:var(--muted);max-width:44em;font-size:16px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 20px;background:#fff;color:#000;border:1px solid #fff;font:500 14px/1 var(--mono);text-decoration:none;cursor:pointer;border-radius:2px}
+.btn:hover{background:#d8d8d8}
+.btn.ghost{background:none;color:var(--text);border-color:var(--line2)}
+.btn.ghost:hover{border-color:#fff;background:none}
+.btn small{font:400 12px/1 var(--mono);opacity:.6}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:64px;border:1px solid var(--line);background:var(--bg)}
+.nums div{padding:24px;border-right:1px solid var(--line)}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font:600 44px/1 var(--pixel);margin-bottom:8px}
+.nums span{font:400 13px/1.5 var(--mono);color:var(--muted)}
+@media (max-width:760px){.hero{padding:56px 0 40px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(2){border-right:0}.nums div:nth-child(-n+2){border-bottom:1px solid var(--line)}.nums b{font-size:36px}.nums div{padding:16px}}
+</style>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <p class="label"><i></i>Developer for Vincent Vanilla</p>
+  <h1>vinixy<span></span></h1>
+  <p class="lead">I build the games that run on the Vincent Vanilla Minecraft servers, and the systems around them: voting, stats, kits, anticheat and performance.</p>
+  <p class="sub">The code is private. This page covers what each system does, how it fits together, and what has and has not been tested.</p>
+  <div class="cta">
+    <a class="btn" href="#modes">See the game modes</a>
+    <button class="btn ghost copy" type="button" data-copy="vinixy0">Discord vinixy0 <small>copy</small></button>
+  </div>
+  <div class="nums">
+    <div><b>28</b><span>server plugins</span></div>
+    <div><b>4</b><span>full game modes</span></div>
+    <div><b>127</b><span>unit tests in the largest plugin</span></div>
+    <div><b>925</b><span>players' old stats carried over</span></div>
+  </div>
+</div></section>
 
-    <div class="job">
-      <h3>Event plugins</h3>
-      <p class="meta">Java, Paper 26.2, Gradle. 28 plugins.</p>
-      <p>These run the events on the event server: votes, stats, kits and the games themselves. The big ones are Battle Royale, Hunger Games, Mace Roulette and Crystal PvP.</p>
-      <p>Battle Royale builds a new island every round. It is a circle with a radius of 200 blocks, six towns, and a city called Highkeep in the middle. You drop in from above, open chests in three tiers and fight inside a border that shrinks on a timer. The HUD has a minimap and kill counts.</p>
-      <p>Hunger Games has five maps and random fight events like a feast, a bounty and a blood moon. Mace Roulette has a long list of modifiers. Its safe zone waits until players are free to move before it does any damage, because it used to kill people standing frozen in the start circle.</p>
-      <p class="note">Tested with unit tests and with bot players on a local server before going live. Some of it has only ever run with bots, not a full lobby.</p>
+<style>
+.sec{padding:96px 0 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 64px;align-items:end;margin-bottom:48px}
+.sec-head h2{font-size:clamp(32px,5vw,52px);line-height:1.05}
+.sec-head p{margin:0;color:var(--muted);max-width:40em}
+.sec-head .label{display:block;margin-bottom:16px}
+@media (max-width:760px){.sec{padding-top:64px}.sec-head{grid-template-columns:1fr;gap:16px;margin-bottom:32px}}
+
+.tabs{display:flex;border:1px solid var(--line);border-bottom:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;background:none;color:var(--muted);border:0;border-right:1px solid var(--line);padding:16px 24px;font:500 14px/1.2 var(--mono);cursor:pointer;text-align:left;white-space:nowrap}
+.tab:last-child{border-right:0}
+.tab small{display:block;font:400 12px/1.4 var(--mono);color:var(--dim);margin-top:4px}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{background:var(--panel2);color:var(--text);box-shadow:inset 0 -2px 0 #fff}
+.tab[aria-selected="true"] small{color:var(--muted)}
+.panel{border:1px solid var(--line);background:var(--panel);padding:32px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 48px}
+.js .panel[hidden]{display:none}
+.panel h3{font-size:30px;line-height:1.15;margin-bottom:12px}
+.panel .tag{font:400 13px/1.5 var(--mono);color:var(--muted);margin:0 0 16px}
+.panel .intro{font-size:18px;margin-bottom:24px;max-width:34em}
+.feat li{position:relative;padding:12px 0 12px 24px;border-top:1px solid var(--line);font-size:16px;line-height:1.6}
+.feat li::before{content:"";position:absolute;left:0;top:22px;width:8px;height:8px;background:var(--text)}
+.feat li b{font-weight:500}
+.feat li span{color:var(--muted)}
+.flow{counter-reset:s;align-self:start}
+.flow h4{font:500 13px/1.4 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:16px}
+.flow ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line2)}
+.flow li{counter-increment:s;position:relative;padding:0 0 24px 32px;font-size:15px;line-height:1.6}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:counter(s);position:absolute;left:-13px;top:0;width:25px;height:25px;background:var(--bg);border:1px solid var(--line2);font:500 12px/23px var(--mono);text-align:center}
+.flow li b{display:block;font-weight:500;font-size:16px}
+.flow li span{color:var(--muted)}
+.built{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 32px;padding-top:24px;border-top:1px solid var(--line);font:400 13px/1.5 var(--mono);color:var(--muted)}
+.built b{color:var(--text);font-weight:500}
+@media (max-width:860px){.panel{grid-template-columns:1fr;padding:24px 20px}.tab{padding:14px 16px}}
+</style>
+<section class="sec" id="modes"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="label">01 / Game modes</span><h2>Four games, built from scratch</h2></div>
+    <p>Each mode is its own plugin with its own rules, config and tests. They share one command layer, one stats system and one look.</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Game modes">
+    <button class="tab" role="tab" id="t-br" aria-controls="p-br" aria-selected="true">Battle Royale<small>solo or teams</small></button>
+    <button class="tab" role="tab" id="t-hg" aria-controls="p-hg" aria-selected="false">Hunger Games<small>5 maps</small></button>
+    <button class="tab" role="tab" id="t-mr" aria-controls="p-mr" aria-selected="false">Mace Roulette<small>modifiers and coins</small></button>
+    <button class="tab" role="tab" id="t-cp" aria-controls="p-cp" aria-selected="false">Crystal PvP<small>moving zones</small></button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-br" aria-labelledby="t-br">
+    <div>
+      <h3>Battle Royale</h3>
+      <p class="tag">Part of the CrystalPvP plugin, Java on Paper</p>
+      <p class="intro">A new island is generated for every round, then players drop in, loot, and fight inside a storm that keeps closing.</p>
+      <ul class="feat">
+        <li><b>A generated island.</b> <span>Radius 200 blocks with six towns and a city called Highkeep in the middle.</span></li>
+        <li><b>Three chest levels.</b> <span>Level 1, Level 2 and Legendary, each with a hologram. Chests vanish once they are emptied.</span></li>
+        <li><b>Upgrades apply themselves.</b> <span>Sharpness and armour upgrades are used the moment you pick them up. A kill upgrades your weakest armour piece.</span></li>
+        <li><b>Solo or teams.</b> <span>Parties of two to four with <code>/party</code>, teammate health on boss bars, and no friendly fire.</span></li>
+        <li><b>An island map item</b> <span>drawn from the map plan, with town names, the zone and your teammates.</span></li>
+        <li><b>A red striped zone</b> <span>using the client's own world border, so it looks like a proper storm.</span></li>
+      </ul>
     </div>
-
-    <div class="job">
-      <h3>Practice server</h3>
-      <p class="meta">Java, Paper. Crystal PvP arenas and a kit room.</p>
-      <p>The kit room has six pages. The crystal page is laid out as a refill wall, with the same item down each column. There are two arenas: a flat 150 by 150 box, and a 500 by 500 terrain that is generated from a schematic and rebuilt every 20 minutes.</p>
-      <p>The terrain arena had a bug where players ended up underground. The terrain matched the schematic (I compared 16,384 columns), so it was something else. Two causes: players rejoining at a saved spot that was solid again after a reset, and landing heights taken from the schematic instead of the live world. Now it finds the real surface, checks there is room and solid ground (not lava, water or cactus), and loads the chunk before teleporting.</p>
-      <p class="note">Tests pass and the server started clean with the fix, but I have not tried it in game yet.</p>
+    <div class="flow">
+      <h4>How a round goes</h4>
+      <ol>
+        <li><b>Build</b><span>The plugin generates the island and places chests, towns and airdrop spots.</span></li>
+        <li><b>Drop</b><span>A dragon carries players in. Inventories are locked until they land.</span></li>
+        <li><b>Loot</b><span>Players land early, open chests and gear up while others are still falling.</span></li>
+        <li><b>Fight</b><span>PvP turns on when everyone is down. The zone closes in on a timer.</span></li>
+        <li><b>Win</b><span>Last player or team standing is announced.</span></li>
+      </ol>
     </div>
+    <div class="built"><span>Version <b>1.34.0</b></span><span>Tests <b>127 unit tests</b> plus scripted bot rounds</span><span>Live since <b>2026-12-10</b></span></div>
+  </div>
 
-    <div class="job">
-      <h3>Server tuning</h3>
-      <p class="meta">Leaf 26.3, spark. 12 GB container, 32 plugins.</p>
-      <p>I measured before changing anything. Idle, the event server sat at 20 TPS with ticks under a millisecond, so the changes are for busy events: simulation distance 10 to 6, view distance 10 to 8, async chunk writes, faster explosions, and limits on how many leftover arrows, pearls and XP orbs get saved per chunk.</p>
-      <p>I read about async entity tracking and parallel world ticking and left them off, since they can break NPC and custom plugins. Every file was backed up first and the undo steps are written down.</p>
-      <p class="note">Restart took 17 seconds with no errors. I have not profiled a full event yet, so the real gain is still unmeasured.</p>
+  <div class="panel" role="tabpanel" id="p-hg" aria-labelledby="t-hg" hidden>
+    <div>
+      <h3>Hunger Games</h3>
+      <p class="tag">HungerGames plugin, Java on Paper</p>
+      <p class="intro">Random map, random loot mode, and a fight that changes every minute or so, so no two matches feel the same.</p>
+      <ul class="feat">
+        <li><b>Five generated maps.</b> <span>Classic, Winter, Desert, Islands and Woods, never the same one twice in a row.</span></li>
+        <li><b>Three loot modes.</b> <span>Normal, OP and Poor, drawn at random at the start of each match.</span></li>
+        <li><b>Random fight events.</b> <span>Supply drop, feast, bounty, speed rush, low gravity and blood moon.</span></li>
+        <li><b>Ores under every map</b> <span>that drop ingots directly, so nobody needs a furnace.</span></li>
+        <li><b>A spawn village</b> <span>of standing and abandoned houses, plus loot crates around the starting ring.</span></li>
+        <li><b>Supply drops that fall from the sky</b> <span>with a beam you can see from far away and layered sounds.</span></li>
+      </ul>
     </div>
-  </section>
+    <div class="flow">
+      <h4>How a match goes</h4>
+      <ol>
+        <li><b>Reveal</b><span>A title shows the map and loot mode, then a countdown from the glass boxes.</span></li>
+        <li><b>Grab</b><span>Chests at the centre and houses around the ring fill with tiered loot.</span></li>
+        <li><b>Events</b><span>Every 75 seconds something happens, never the same event twice in a row.</span></li>
+        <li><b>Deathmatch</b><span>With four players left everyone glows and the border closes to 40 blocks.</span></li>
+      </ol>
+    </div>
+    <div class="built"><span>Version <b>1.6.0</b></span><span>Kill rewards <b>regeneration, speed, golden apple</b></span><span>Live since <b>2026-12-19</b></span></div>
+  </div>
 
-  <section id="log">
-    <h2>Recent changes</h2>
-    <ul class="log">
-      <li><time datetime="2026-12-19">2026-12-19</time><span>Hunger Games 1.6.0: supply drops fall from the sky with a beam and sounds.</span></li>
-      <li><time datetime="2026-12-19">2026-12-19</time><span>Hunger Games 1.5.0: spawn crates and a village around the spawn.</span></li>
-      <li><time datetime="2026-12-19">2026-12-19</time><span>Mace Roulette 1.18.1: safe zone no longer hurts players while they are held in the circle.</span></li>
-      <li><time datetime="2026-12-13">2026-12-13</time><span>Event server tuning, see above.</span></li>
-      <li><time datetime="2026-12-11">2026-12-11</time><span>Battle Royale 1.30.0: iron gear, and Totem Vouchers in the loot.</span></li>
-      <li><time datetime="2026-12-10">2026-12-10</time><span>Battle Royale goes live on the event server.</span></li>
-      <li><time datetime="2026-12-03">2026-12-03</time><span>Arena 1.2.3: fixes the underground teleport in Crystal Terrain.</span></li>
-    </ul>
-  </section>
+  <div class="panel" role="tabpanel" id="p-mr" aria-labelledby="t-mr" hidden>
+    <div>
+      <h3>Mace Roulette</h3>
+      <p class="tag">MaceRoulette plugin, Java on Paper</p>
+      <p class="intro">Fast rounds around one mace. A roulette picks who holds it, and a modifier changes the rules every round.</p>
+      <ul class="feat">
+        <li><b>A long list of modifiers.</b> <span>Glass, slime and soul floors, a donut map, TNT and arrow rain, thunderstorms, one-punch rounds, a magnetic mace and more.</span></li>
+        <li><b>A coin shop.</b> <span>19 kill effects, seven smash effects, five win effects and helmet colours, all bought with coins earned in rounds.</span></li>
+        <li><b>A glowing mace picker</b> <span>on a roulette floor inside a castle arena.</span></li>
+        <li><b>The border eats the map</b> <span>as a round goes on, so the fight keeps getting closer.</span></li>
+        <li><b>Effects that respect settings.</b> <span>Most are built from block displays, so they still show for players who turn particles off.</span></li>
+        <li><b>Blocks are always put back.</b> <span>Floor changes are tracked and restored, even after a crash.</span></li>
+      </ul>
+    </div>
+    <div class="flow">
+      <h4>How a round goes</h4>
+      <ol>
+        <li><b>Spin</b><span>Players start together and the roulette picks who holds the mace.</span></li>
+        <li><b>Modifier</b><span>A random rule for the round is announced and applied.</span></li>
+        <li><b>Smash</b><span>Holders hit people off the edge. Spectators fly.</span></li>
+        <li><b>Last one up</b><span>The border closes in until one player is left.</span></li>
+      </ol>
+    </div>
+    <div class="built"><span>Version <b>1.18.1</b></span><span>Tests <b>108 passing</b> at 1.7.0, plus bot rounds</span><span>Coins <b>2 per kill, 10 per win</b></span></div>
+  </div>
 
-  <footer>vinixy, Discord vinixy0</footer>
-</div>
+  <div class="panel" role="tabpanel" id="p-cp" aria-labelledby="t-cp" hidden>
+    <div>
+      <h3>Crystal PvP</h3>
+      <p class="tag">CrystalPvP plugin, Java on Paper</p>
+      <p class="intro">I rebuilt the style of a well known event plugin inside my own plugin, so it only affects the event and never the rest of the server.</p>
+      <ul class="feat">
+        <li><b>Drop-in start</b> <span>where players fall into the arena together.</span></li>
+        <li><b>Saved kit layouts.</b> <span>Players arrange their kit once with <code>/kit</code> and it is used in every round.</span></li>
+        <li><b>Stats and boards.</b> <span>Kills, deaths, wins and KDR, with a top ten. 925 players' old stats were imported.</span></li>
+        <li><b>A moving endgame zone</b> <span>that shrinks in six steps, then keeps closing to a 3 by 3 until one player is left.</span></li>
+        <li><b>Rising storm damage.</b> <span>Damage grows each minute and each zone, capped at 12 per second.</span></li>
+        <li><b>Revive</b> <span>for eliminated players, forwarded to whichever event they are in.</span></li>
+      </ul>
+    </div>
+    <div class="flow">
+      <h4>How the zone works</h4>
+      <ol>
+        <li><b>Close</b><span>The border closes to a small circle first.</span></li>
+        <li><b>Move</b><span>Six zones follow, each smaller and each in a new spot that overlaps the last.</span></li>
+        <li><b>Squeeze</b><span>It keeps shrinking until it is a 3 by 3, then keeps moving.</span></li>
+      </ol>
+    </div>
+    <div class="built"><span>Version <b>1.34.0</b></span><span>Tests <b>127 unit tests</b></span><span>Zone tests <b>36 of 36</b> bot checks</span></div>
+  </div>
+
+<style>
+.zone{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px 64px;align-items:center;margin-top:48px;padding:32px;border:1px solid var(--line);background:var(--panel)}
+.zone canvas{width:100%;max-width:420px;aspect-ratio:1;display:block;background:var(--bg);border:1px solid var(--line)}
+.zone h3{font-size:26px;margin-bottom:12px}
+.zone p{color:var(--muted);max-width:34em}
+.zone .stat{font:500 13px/1.6 var(--mono);color:var(--text);margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:760px){.zone{grid-template-columns:1fr;padding:20px}}
+</style>
+  <div class="zone">
+    <canvas id="zone" width="840" height="840" role="img" aria-label="Animated diagram of a circular island with a safe zone that shrinks and moves to a new position in six steps"></canvas>
+    <div>
+      <span class="label">The endgame zone</span>
+      <h3>A circle that shrinks and moves</h3>
+      <p>The safe zone does not just get smaller. Each step it picks a new centre that overlaps the old circle, so players have to keep moving through the map. Everything outside it is the storm.</p>
+      <p>This is a drawing of the idea, not footage. Sizes are examples.</p>
+      <div class="stat" id="zone-stat">Zone 1 of 6</div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.flowgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:var(--panel)}
+.col{padding:24px;border-right:1px solid var(--line);position:relative}
+.col:last-child{border-right:0}
+.col h3{font:500 13px/1.4 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.col li{padding:8px 0;font-size:15px;line-height:1.5}
+.col li b{display:block;font-weight:500}
+.col li span{color:var(--muted);font-size:14px}
+.col:not(:last-child)::after{content:"";position:absolute;right:-5px;top:30px;width:9px;height:9px;background:var(--bg);border-top:1px solid var(--line2);border-right:1px solid var(--line2);transform:rotate(45deg);z-index:1}
+.sides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-top:0}
+.sides div{padding:24px;border-right:1px solid var(--line)}
+.sides div:last-child{border-right:0}
+.sides h4{font:500 16px/1.3 var(--body);margin-bottom:8px}
+.sides p{color:var(--muted);font-size:15px;margin:0}
+@media (max-width:860px){.flowgrid{grid-template-columns:1fr 1fr}.col:nth-child(2){border-right:0}.col:nth-child(-n+2){border-bottom:1px solid var(--line)}.col::after{display:none}.sides{grid-template-columns:1fr}.sides div{border-right:0;border-bottom:1px solid var(--line)}.sides div:last-child{border-bottom:0}}
+@media (max-width:520px){.flowgrid{grid-template-columns:1fr}.col{border-right:0;border-bottom:1px solid var(--line)}.col:last-child{border-bottom:0}}
+</style>
+<section class="sec" id="system"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="label">02 / How it fits together</span><h2>One server, many games</h2></div>
+    <p>Players never have to learn a different command per game. A hub layer routes everything, and each game plugs into the same voting, stats and moderation.</p>
+  </div>
+  <div class="flowgrid">
+    <div class="col"><h3>Join</h3><ul>
+      <li><b>Hub</b><span>Players land in a small lobby with a reduced view distance.</span></li>
+      <li><b>Vote hall</b><span>Players vote on the next event and the winner becomes the current one.</span></li>
+      <li><b>Force vote</b><span>Hosts can force a mode that is kept out of the normal vote.</span></li>
+    </ul></div>
+    <div class="col"><h3>Route</h3><ul>
+      <li><b>One /event command</b><span>The same subcommands work for every game and are forwarded to the right plugin.</span></li>
+      <li><b>Event guard</b><span>Takes players out of their old event before they join a new one.</span></li>
+      <li><b>Scoreboards</b><span>Each event has its own sidebar.</span></li>
+    </ul></div>
+    <div class="col"><h3>Play</h3><ul>
+      <li><b>28 plugins</b><span>Battle Royale, Hunger Games, Mace Roulette, Crystal PvP, Spleef, TNT Tag, Capture the Flag, Infection and more.</span></li>
+      <li><b>Host tools</b><span>Start, stop, revive, game modes, fly and kick all.</span></li>
+    </ul></div>
+    <div class="col"><h3>Record</h3><ul>
+      <li><b>Stats and boards</b><span>Kills, deaths, KDR and games, with leaderboards printed on the lobby walls.</span></li>
+      <li><b>Moderation</b><span>One shared ban database for both servers, with templates and staff limits.</span></li>
+      <li><b>Anticheat</b><span>Configured to ban after set numbers of flags.</span></li>
+    </ul></div>
+  </div>
+  <div class="sides">
+    <div><h4>Voice chat</h4><p>Proximity voice on both servers, set up to share the game port because it is the only port reachable from outside.</p></div>
+    <div><h4>Ranks and chat</h4><p>Rank prefixes in chat, and one house style across messages, holograms, scoreboards and menus.</p></div>
+    <div><h4>Safe changes</h4><p>Every config is backed up before editing, every upload is checked against its hash, and the undo steps are written down.</p></div>
+  </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--panel)}
+.card{padding:32px;border-right:1px solid var(--line)}
+.card:last-child{border-right:0}
+.card h3{font-size:28px;margin-bottom:8px}
+.card .tag{font:400 13px/1.5 var(--mono);color:var(--muted);margin-bottom:16px}
+.card .item{padding:16px 0;border-top:1px solid var(--line)}
+.card .item h4{font:500 16px/1.4 var(--body);margin-bottom:4px}
+.card .item p{margin:0;color:var(--muted);font-size:15px}
+.card .note{font:400 13px/1.6 var(--mono);color:var(--muted);margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+@media (max-width:860px){.two{grid-template-columns:1fr}.card{border-right:0;border-bottom:1px solid var(--line);padding:24px 20px}.card:last-child{border-bottom:0}}
+</style>
+<section class="sec" id="practice"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="label">03 / Practice server</span><h2>Somewhere to train</h2></div>
+    <p>A PvP practice server with a kit room and two crystal arenas that reset themselves, and the fixes that kept them reliable.</p>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>What is on it</h3>
+      <p class="tag">Java, Paper, schematics</p>
+      <div class="item"><h4>Kit room</h4><p>Six pages: gear, weapons, crystal PvP, potions, TNT and minecarts, tools. The crystal page is a refill wall with the same item down each column.</p></div>
+      <div class="item"><h4>Crystal Box</h4><p>A flat 150 by 150 floor for clean fights.</p></div>
+      <div class="item"><h4>Crystal Terrain</h4><p>A 500 by 500 map generated from a schematic and rebuilt every 20 minutes and on every start. Placed blocks disappear after a minute.</p></div>
+      <div class="item"><h4>Everything around it</h4><p>Rank prefixes, spawn protection rules, staff commands, holograms, leaderboards and anticheat settings.</p></div>
+    </div>
+    <div class="card">
+      <h3>Bugs I tracked down</h3>
+      <p class="tag">Cause first, then the fix</p>
+      <div class="item"><h4>Players spawning underground</h4><p>The terrain matched its schematic (I compared 16,384 columns), so the cause was elsewhere: rejoining at a saved spot that was solid again after a reset, and landing heights read from the schematic. The fix measures the live surface, checks for room and safe ground, and loads the chunk before teleporting.</p></div>
+      <div class="item"><h4>Players dying in the start circle</h4><p>Mace Roulette's safe zone hurt players who were frozen and could not move. It now waits until they are free, plus a grace period.</p></div>
+      <div class="item"><h4>A dragon that would not move</h4><p>In Battle Royale the drop dragon sat still on real clients. It needed a different flight phase and its attacks and block damage turned off.</p></div>
+      <p class="note">Tests pass and the server started clean. The teleport fix has not been tried in game yet.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tune{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:1px solid var(--line);background:var(--panel)}
+.tune>div{padding:32px}
+.tune>div:first-child{border-right:1px solid var(--line)}
+.tune h3{font-size:26px;margin-bottom:16px}
+.tune table{width:100%;border-collapse:collapse;font-size:15px}
+.tune th,.tune td{text-align:left;padding:12px 0;border-top:1px solid var(--line);vertical-align:top}
+.tune th{font:500 13px/1.6 var(--mono);color:var(--muted);width:44%;padding-right:16px}
+.tune td{font:400 14px/1.6 var(--mono)}
+.tune td s{color:var(--dim)}
+.tune p{color:var(--muted);font-size:15px}
+.tune p.note{font:400 13px/1.6 var(--mono);margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+@media (max-width:860px){.tune{grid-template-columns:1fr}.tune>div{padding:24px 20px}.tune>div:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="sec" id="tuning"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="label">04 / Performance</span><h2>Measured, then tuned</h2></div>
+    <p>The event server runs a lot of plugins in one container. I measured it before changing anything.</p>
+  </div>
+  <div class="tune">
+    <div>
+      <h3>What changed</h3>
+      <table>
+        <tr><th>Simulation distance</th><td><s>10</s> to 6 chunks</td></tr>
+        <tr><th>View distance</th><td><s>10</s> to 8 chunks</td></tr>
+        <tr><th>Chunk writes</th><td>made asynchronous</td></tr>
+        <tr><th>Explosions</th><td>faster path for crystal and anchor fights</td></tr>
+        <tr><th>Leftover entities</th><td>arrows, pearls and XP orbs capped per chunk</td></tr>
+        <tr><th>Grass and spawner ticks</th><td>slowed down</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>How I decided</h3>
+      <p>Idle, the server held 20 TPS with ticks under a millisecond, so the work targets busy events. spark gave the baseline.</p>
+      <p>I read up on async entity tracking and parallel world ticking and left them off, because they can break NPC and custom plugins.</p>
+      <p>Each file was backed up first and the undo steps are written down. The restart took 17 seconds with no errors.</p>
+      <p class="note">Not measured yet: a profile during a full event.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.timeline{border-top:1px solid var(--line)}
+.timeline li{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:16px 32px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.timeline time{font:400 13px/1.7 var(--mono);color:var(--muted)}
+.timeline .what{font-size:16px;line-height:1.6}
+.timeline .what b{font-weight:500}
+.timeline .ver{font:400 13px/1.7 var(--mono);color:var(--muted);border:1px solid var(--line2);padding:0 8px;white-space:nowrap}
+@media (max-width:640px){.timeline li{grid-template-columns:1fr;gap:4px;padding:16px 0}.timeline .ver{justify-self:start}}
+</style>
+<section class="sec" id="log"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="label">05 / Build log</span><h2>What shipped, and when</h2></div>
+    <p>A selection from the last few weeks, newest first.</p>
+  </div>
+  <ul class="timeline">
+    <li><time datetime="2026-12-19">2026-12-19</time><span class="what"><b>Battle Royale red zone.</b> The storm is drawn with striped red edges, and corners of the square zone no longer eliminate players.</span><span class="ver">1.34.0</span></li>
+    <li><time datetime="2026-12-19">2026-12-19</time><span class="what"><b>Hunger Games supply drops</b> fall from the sky with a beam and sounds.</span><span class="ver">1.6.0</span></li>
+    <li><time datetime="2026-12-19">2026-12-19</time><span class="what"><b>Hunger Games spawn village</b> of standing and abandoned houses, plus loot crates.</span><span class="ver">1.5.0</span></li>
+    <li><time datetime="2026-12-19">2026-12-19</time><span class="what"><b>Mace Roulette safe zone</b> waits until players can move before it does damage.</span><span class="ver">1.18.1</span></li>
+    <li><time datetime="2026-12-17">2026-12-17</time><span class="what"><b>Battle Royale upgrades</b> now apply automatically as soon as you pick them up.</span><span class="ver">1.32.0</span></li>
+    <li><time datetime="2026-12-13">2026-12-13</time><span class="what"><b>Battle Royale chest levels</b> with holograms, and chests that vanish once emptied.</span><span class="ver">1.31.0</span></li>
+    <li><time datetime="2026-12-11">2026-12-11</time><span class="what"><b>Battle Royale teams</b> with parties, an island map item and teammate boss bars.</span><span class="ver">1.29.0</span></li>
+    <li><time datetime="2026-12-10">2026-12-10</time><span class="what"><b>Battle Royale goes live</b> on the event server, with the Highkeep city landmark.</span><span class="ver">1.25.0</span></li>
+    <li><time datetime="2026-12-07">2026-12-07</time><span class="what"><b>Crystal PvP zones:</b> six moving zones that keep closing, with damage that grows per zone. Mace Roulette coin shop for cosmetics.</span><span class="ver">1.23.0</span></li>
+    <li><time datetime="2026-12-05">2026-12-05</time><span class="what"><b>Mace Roulette modifiers:</b> 17 new rules, kill and win effects, and free cosmetics.</span><span class="ver">1.7.0</span></li>
+    <li><time datetime="2026-12-03">2026-12-03</time><span class="what"><b>Practice arena fix</b> for players spawning underground, and shared moderation and voice chat on both servers.</span><span class="ver">1.2.3</span></li>
+    <li><time datetime="2026-11-29">2026-11-29</time><span class="what"><b>One /event command</b> for every game, plus stats and leaderboards.</span><span class="ver">1.0.0</span></li>
+  </ul>
+</div></section>
+
+<style>
+.contact{margin-top:96px;border-top:1px solid var(--line);padding:96px 0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end}
+.contact h2{font:600 clamp(40px,7vw,80px)/1 var(--pixel);margin-bottom:16px}
+.contact p{color:var(--muted);max-width:30em;margin:0}
+.handle{font:500 20px/1.4 var(--mono);margin-bottom:16px}
+.contact .btn{width:100%;justify-content:space-between}
+footer{border-top:1px solid var(--line);padding:24px 0 48px;font:400 13px/1.5 var(--mono);color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px}
+@media (max-width:760px){.contact{margin-top:64px;padding:64px 0}.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="contact" id="contact"><div class="wrap">
+  <div><span class="label">06 / Contact</span><h2 style="margin-top:16px">Talk to me</h2><p>For server work, plugin questions or anything on this page, message me on Discord.</p></div>
+  <div><div class="handle">vinixy0</div><button class="btn copy" type="button" data-copy="vinixy0">Copy username <small>click</small></button></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>vinixy, developer for Vincent Vanilla</span><span>Source code is private</span></div></footer>
+
 <script>
 (function(){
-  var b=document.getElementById('copy');
-  b.addEventListener('click',function(){
-    function done(t){b.textContent=t;setTimeout(function(){b.textContent='Copy username'},1800)}
-    try{navigator.clipboard.writeText('vinixy0').then(function(){done('Copied')},function(){done('Select it by hand')})}catch(e){done('Select it by hand')}
+  document.documentElement.classList.add('js');
+  /* tabs */
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function pick(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(t)});
+    t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){e.preventDefault();pick(tabs[(i+n+tabs.length)%tabs.length],true)}});
   });
+  pick(tabs[0]);
+  /* copy buttons */
+  document.querySelectorAll('.copy').forEach(function(b){
+    var s=b.querySelector('small'),was=s?s.textContent:'';
+    b.addEventListener('click',function(){
+      function done(t){if(s)s.textContent=t;setTimeout(function(){if(s)s.textContent=was},1800)}
+      try{navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){done('copied')},function(){done('select by hand')})}catch(e){done('select by hand')}
+    });
+  });
+  /* nav highlight */
+  var links=[].slice.call(document.querySelectorAll('.bar nav a')),map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var a=map[e.target.id];if(a)a.classList.add('on')}})},{rootMargin:'-35% 0px -60% 0px'});
+    Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+  }
+  /* zone diagram */
+  var c=document.getElementById('zone'),stat=document.getElementById('zone-stat');
+  if(!c||!c.getContext)return;
+  var x=c.getContext('2d'),W=c.width,H=c.height,cx=W/2,cy=H/2,R=W*.45;
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* zone steps as fractions of the island radius: centre x, centre y, radius */
+  var Z=[[0,0,.94],[.10,-.12,.68],[.20,-.02,.48],[.28,.08,.34],[.34,.04,.22],[.38,.10,.13],[.40,.12,.07]];
+  var towns=[[-.55,-.30],[-.15,-.62],[.52,-.40],[.60,.25],[-.20,.60],[-.62,.28]];
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+  function lerp(a,b,t){return a+(b-a)*t}
+  var HOLD=1500,MOVE=1300,STEP=HOLD+MOVE,TOTAL=STEP*(Z.length-1)+1800;
+  function zoneAt(ms){
+    var i=Math.min(Z.length-2,Math.floor(ms/STEP)),r=ms-i*STEP,t=r<HOLD?0:ease(Math.min(1,(r-HOLD)/MOVE));
+    if(ms>=STEP*(Z.length-1)){return {z:Z[Z.length-1],n:Z.length-1}}
+    var a=Z[i],b=Z[i+1];return {z:[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)],n:t>.5?i+1:i};
+  }
+  function draw(ms){
+    x.clearRect(0,0,W,H);
+    var o=zoneAt(ms),z=o.z;
+    /* island */
+    x.fillStyle='#0b0b0b';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+    x.strokeStyle='#343434';x.lineWidth=2;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+    x.strokeStyle='#222';x.lineWidth=1;x.beginPath();x.arc(cx,cy,R*.93,0,7);x.stroke();
+    /* storm hatch outside the zone */
+    x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.arc(cx+z[0]*R,cy+z[1]*R,z[2]*R,0,7,true);x.clip('evenodd');
+    x.strokeStyle='#3a3a3a';x.lineWidth=2;x.beginPath();
+    for(var k=-H;k<W+H;k+=18){x.moveTo(k,0);x.lineTo(k+H,H)}
+    x.stroke();x.restore();
+    /* past zones */
+    x.strokeStyle='#2c2c2c';x.lineWidth=1;
+    for(var i=0;i<=Math.min(o.n,Z.length-1);i++){x.beginPath();x.arc(cx+Z[i][0]*R,cy+Z[i][1]*R,Z[i][2]*R,0,7);x.stroke()}
+    /* towns and the city */
+    x.fillStyle='#8c8c8c';
+    towns.forEach(function(p){x.fillRect(cx+p[0]*R-4,cy+p[1]*R-4,8,8)});
+    x.fillStyle='#ececec';x.fillRect(cx-8,cy-8,16,16);
+    /* current zone */
+    x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(cx+z[0]*R,cy+z[1]*R,z[2]*R,0,7);x.stroke();
+    if(stat)stat.textContent='Zone '+Math.min(6,o.n+1)+' of 6'+(o.n>=Z.length-1?', keeps moving':'');
+  }
+  if(calm){draw(STEP*2);return}
+  var t0=null,raf;
+  function frame(now){if(t0===null)t0=now;draw((now-t0)%TOTAL);raf=requestAnimationFrame(frame)}
+  raf=requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)cancelAnimationFrame(raf);else{t0=null;raf=requestAnimationFrame(frame)}});
 })();
 </script>
 </body>
